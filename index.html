@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142d42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css"><title>Seydişehir İtfaiye | Kontrol Sistemi</title></head>
+<body>
+<header class="top no-print"><div class="brand"><span class="brand-mark" aria-hidden="true">İ</span><div><strong>SEYDİŞEHİR İTFAİYE</strong><small>THSC & KKD KONTROL SİSTEMİ</small></div></div><button id="logout" class="ghost" hidden>Çıkış</button></header>
+<main class="wrap no-print">
+<section id="login" class="login panel"><div class="login-icon">✓</div><h1>Personel Girişi</h1><p>Personelinizi seçin ve kişisel PIN kodunuzu girin.</p><form id="loginForm"><label>Personel<select id="loginPerson" required><option value="">Yükleniyor…</option></select></label><label>4 haneli PIN<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" placeholder="••••"></label><button class="primary full">Giriş Yap</button></form><p class="muted small">PIN kodunuzu unuttuysanız yöneticinize başvurun.</p><p id="loginMsg" role="alert" class="msg"></p></section>
+<section id="change" class="login panel" hidden><h1>Yeni PIN Belirle</h1><p>İlk girişinizde geçici PIN'inizi değiştirmeniz gerekiyor.</p><form id="changeForm"><label>Yeni 4 haneli PIN<input id="newPin" type="password" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="new-password"></label><label>PIN tekrar<input id="confirmPin" type="password" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="new-password"></label><button class="primary full">PIN'i Değiştir</button></form><p id="changeMsg" class="msg" role="alert"></p></section>
+<section id="app" hidden>
+<div class="welcome"><div><span class="eyebrow">GÜNLÜK KONTROL</span><h1>Kontrol paneli</h1><p id="userline"></p></div><div id="today" class="date-chip"></div></div>
+<nav class="nav"><button data-page="control" class="active">Yeni kontrol</button><button data-page="history">Geçmiş kayıtlar</button><button data-page="admin" id="adminTab" hidden>Yönetim</button></nav>
+<section id="control" class="page">
+<div class="panel"><div class="section-title"><div><h2>Kontrol bilgileri</h2><p>Birim, tarih ve vardiyayı belirleyin.</p></div></div><div class="grid4"><label>Tarih<input id="date" type="date"></label><label>Birim<select id="station"></select></label><label id="shiftLabel">Vardiya<select id="shift"></select></label><label>Vardiya sorumlusu<input id="supervisor" maxlength="120" placeholder="Adı Soyadı"></label></div><div class="progress"><span id="progressText">Kontrol bilgileri bekleniyor</span><div class="track"><div id="progressBar"></div></div></div></div>
+<div class="panel"><div class="section-title"><div><h2>Kişisel koruyucu donanım</h2><p>Her personelin gerçek kontrol sonucunu girin.</p></div><span class="chip" id="ppeCount"></span></div><div id="ppeRows" class="cards"></div></div>
+<div class="panel"><div class="section-title"><div><h2>THSC sırtlık ve tüp</h2><p>Araç veya istasyon konumunu seçin, ekipmanları eşleştirin.</p></div><span class="chip" id="equipmentCount"></span></div><div id="scbaRows" class="cards"></div><button id="addPair" class="outline full" type="button">+ Ekipman kontrol satırı ekle</button></div>
+<div class="panel"><label>Genel açıklama<textarea id="notes" maxlength="2000" rows="3" placeholder="Varsa genel açıklamanız"></textarea></label><button id="save" class="primary full">Günlük Kontrolü Kaydet</button><p id="saveMsg" class="msg" role="alert"></p></div>
+</section>
+<section id="history" class="page" hidden><div class="panel"><h2>Kontrol geçmişi</h2><div class="grid2"><label>Birim<select id="historyStation"></select></label><label>Tarih (isteğe bağlı)<input type="date" id="historyDate"></label></div><button class="primary" id="loadHistory">Kayıtları getir</button><p class="msg" id="historyMsg"></p><div id="historyList" class="cards"></div></div></section>
+<section id="admin" class="page" hidden><div class="panel"><h2>PIN yönetimi</h2><p>PIN sıfırlandığında personelin tüm mevcut oturumları kapatılır. Yeni geçici PIN ilk girişte değiştirilmelidir.</p><label>Personel<select id="resetPerson"></select></label><button class="danger" id="resetPin">Geçici PIN oluştur</button><p class="msg" id="adminMsg"></p><div id="resetResult" hidden class="pin-result"></div></div></section>
+</section>
+</main>
+<dialog id="reportDialog" class="no-print"><div class="dialog-head"><strong>A4 kontrol formu</strong><button class="ghost-dark" id="closeReport">Kapat</button></div><div id="reportPreview"></div><div class="dialog-actions"><button id="printReport" class="primary full">A4 Yazdır / PDF</button></div></dialog>
+<div id="printArea" hidden></div>
+<script src="./config.js"></script><script src="./app.js" defer></script>
+</body></html>
